@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sistema de Sorteio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-bullseye"></i>
+            <h1>Sistema de Sorteio</h1>
+        </div>
+        <p class="subtitle">Cadastre os participantes do sorteio</p>
+    </header>
+
+    <main class="main-card">
+        <div class="input-group">
+            <input type="text" id="input-nome" placeholder="Nome">
+            <input type="text" id="input-sobrenome" placeholder="Sobrenome">
+            
+            <button class="btn-add" onclick="adicionarParticipante()">
+                <i class="fa-solid fa-user-plus"></i>
+                Adicionar
+            </button>
+        </div>
+
+        <div class="list-container">
+            <div class="list-header">
+                Participantes Cadastrados (<span id="contador">0</span>)
+            </div>
+            
+            <div id="mensagem-vazia" class="empty-message">
+                Nenhum participante cadastrado ainda
+            </div>
+
+            <div id="lista-nomes"></div>
+        </div>
+    </main>
+
+    <div class="footer-action">
+        <button id="btn-iniciar" class="btn-start" onclick="irParaSorteio()" disabled>
+            Iniciar Sorteio 
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+    <!--modal onde pergunta antes de deletar o nome-->
+    <div id="modal-delete" class="modal-overlay hidden">
+        <div class="modal-box">
+            <i class="fa-solid fa-circle-exclamation" style="font-size: 3rem; color: #ff4b4b; margin-bottom: 15px;"></i>
+            <h3>Excluir Participante?</h3>
+            <p>Você realmente quer deletar esse nome: <br><br> "<strong id="nome-no-modal">...</strong>" ?</p>
+            
+            <div class="modal-buttons">
+                <button class="btn-modal btn-cancel-delete" onclick="fecharModal()">Não</button>
+                <button class="btn-modal btn-confirm-delete" onclick="confirmarExclusao()">Sim</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --creme-solar: hsl(46, 100%, 93%);
+    --pessego-suave: hsla(41, 100%, 86%, 0.400);
+    --damasco-pastel: hsl(38, 100%, 82%);
+    --amarelo-melodia: hsl(38, 100%, 75%);
+    --ouro-leve: hsl(38, 90%, 69%);
+    --nevoa-azul: #E8F0FF;
+    --azul-algodao: #D6E4FF;
+    --lavanda-fria: #C3D6FF;
+    --azul-sereno: #A9C3FF;
+    --lavanda-viva: #8EAEFF;
+}
+
+body {
+    background-image: url(images/fundo.jpg);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 50px;
+    color: white;
+}
+
+/* Cabeçalho */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: var(--lavanda-viva);
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 3.2rem;
+}
+
+p.subtitle {
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Container Principal (Card) */
+.main-card {
+    background: var(--pessego-suave);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 40px;
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Área de Inputs */
+.input-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #eef1f6;
+    font-size: 1rem;
+    outline: none;
+    color: #333;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+button.btn-add {
+    background: linear-gradient(to right, #7d18db, #9333ea);
+    /* Gradiente Roxo */
+    color: rgba(20, 20, 20, 0.575);
+    border: none;
+    padding: 0 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+button.btn-add:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+/* Área da Lista de Participantes */
+.list-container {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.list-header {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.empty-message {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    min-height: 100px;
+}
+
+/* Classe utilitária para esconder elementos via JS */
+.hidden {
+    display: none !important;
+}
+
+/* Estilo para os itens da lista adicionados */
+.participant-item {
+    background: rgba(247, 243, 243, 0.548);
+    border: 1px solid rgba(0, 0, 0, 0.562);
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Separa nome do ícone */
+    animation: fadeIn 0.3s ease-in;
+}
+
+.participant-item i {
+    color: #ff4b4b;
+}
+
+.name-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+}
+
+.name-wrapper i {
+    color: #7d18db;
+}
+
+
+/* Botão de Lixo */
+.btn-delete {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.2s;
+    padding: 5px;
+}
+
+.btn-delete:hover {
+    background-color: hsla(0, 64%, 53%, 0.322);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botão Inferior (Iniciar Sorteio) */
+.footer-action {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.btn-start:disabled {
+            background: #555; /* Cinza escuro */
+            color: #aaa;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+.btn-start {
+    background: linear-gradient(to right, hsl(38, 61%, 57%), hsl(29, 56%, 48%));
+    /* Gradiente Dourado/Laranja */
+    border: none;
+    padding: 15px 40px;
+    border-radius: 8px;
+    color: #3e2723;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.btn-start:hover {
+    background: linear-gradient(to right, hsl(50, 61%, 57%), hsl(60, 56%, 48%));
+    color: #000000;
+}
+
+/* --- ESTILOS DA MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    /* Fundo escuro */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: var(--pessego-suave);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-box h3 {
+    margin-bottom: 15px;
+    color: hsl(0, 87%, 27%);
+}
+
+.modal-box p {
+    margin-bottom: 25px;
+    color: #ddd;
+    font-size: 0.95rem;
+}
+
+.modal-box strong {
+    color: white;
+    font-weight: 600;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-modal {
+    padding: 10px 25px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-confirm-delete {
+    background: #ff4b4b;
+    color: white;
+}
+
+.btn-confirm-delete:hover {
+    background: hsl(0, 87%, 27%);
+}
+
+.btn-cancel-delete {
+    background: rgba(0, 255, 55, 0.877);
+    color: white;
+}
+
+.btn-cancel-delete:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+    .input-group {
+        flex-direction: column;
+    }
+
+    button.btn-add {
+        padding: 15px;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}

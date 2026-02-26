@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio Misterioso Final</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="sorteio.css">
+
+    <style>
+        /* --- ESTILOS DO MISTÉRIO --- */
+        
+        /* Área dos Slots (Barras inferiores) */
+        .final-slots-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 30px;
+            min-height: 60px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        /* O Slot (Apenas a linha de baixo visível) */
+        .slot-final {
+            width: 35px;
+            height: 45px;
+            border-bottom: 3px solid rgba(255,255,255, 0.3); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: transparent; /* Texto invisível */
+            position: relative;
+            transition: all 0.5s;
+        }
+
+        /* Quando a letra é revelada */
+        .slot-final.filled {
+            color: #f2d74e !important; 
+            border-bottom-color: #f2d74e;
+            text-shadow: 0 0 15px rgba(242, 215, 78, 0.8);
+            transform: translateY(-5px); /* Flutua um pouco */
+        }
+
+        /* Área de coleta */
+        .collection-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            min-height: 60px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        /* CHIP MISTERIOSO (Letra Escondida) */
+        .collected-chip.mystery {
+            width: 35px;
+            height: 45px;
+            background: #fff; /* Caixinha branca */
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            color: transparent; /* NÃO MOSTRA A LETRA AQUI */
+        }
+        
+        /* CHIP VAZIO (Espaço/Traço) */
+        .collected-chip.void {
+            width: 35px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0); /* Quase transparente */
+            border: 1px dashed rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        /* --- VOO --- */
+        .letra-clone-voando {
+            position: fixed;
+            z-index: 9999;
+            background: #f2d74e;
+            color: transparent; /* Voa sem mostrar a letra ainda */
+            width: 35px;
+            height: 45px;
+            border-radius: 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            pointer-events: none;
+            transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        /* Voo do vazio (apenas para efeito visual se quiser, ou deixamos invisível) */
+        .vazio-clone-voando {
+            position: fixed;
+            z-index: 9998;
+            background: rgba(255, 255, 255, 0);
+            width: 35px;
+            height: 45px;
+            transition: all 1s ease;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <button class="btn-back-top" onclick="voltarParaInicio()">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+        <h1 class="page-title">Sorteio de Letras</h1>
+        <div style="width: 80px;"></div>
+    </header>
+
+    <div class="container-grid">
+        
+        <aside class="card prize-card">
+            <div class="card-header"><i class="fa-solid fa-trophy"></i><span>Prêmio</span></div>
+            <div class="prize-image-container" onclick="document.getElementById('file-upload').click()">
+                <input type="file" id="file-upload" accept="image/*" style="display: none" onchange="carregarImagem(event)">
+                <img id="prize-img-preview" src="" alt="Prêmio">
+                
+                <div class="prize-placeholder-content" id="prize-placeholder">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>Clique para adicionar foto</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="game-area">
+            
+            <div class="card name-panel">
+                <div class="card-header" style="font-size: 1rem; opacity: 0.8;">
+                    Formando o nome...
+                </div>
+                
+                <div class="final-slots-area" id="final-slots"></div>
+
+                <div class="collection-area" id="collection-area">
+                    <span style="color: rgba(255,255,255,0.3); font-size: 0.8rem;" id="msg-aguarde">Aguardando sorteio...</span>
+                </div>
+
+                <div class="status-text" id="status-text">Clique em iniciar para rodar a roleta</div>
+            </div>
+
+            <div class="card roulette-panel">
+                <div class="roulette-arrow"></div>
+                <div class="roulette-wheel" id="wheel-outer">
+                    <div class="roulette-inner" id="wheel-char">?</div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn-spin" id="btn-spin" onclick="iniciarSorteio()">
+                        <i class="fa-solid fa-play"></i> Iniciar Sorteio
+                    </button>
+                    <button class="btn-reset" onclick="reiniciar()">
+                        <i class="fa-solid fa-rotate-left"></i> Reiniciar
+                    </button>
+                </div>
+
+                <div class="footer-info">
+                    Total de participantes: <span id="total-participants">0</span> | Giros: <span id="letters-count">0</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    // --- FUNÇÕES BÁSICAS ---
+    function voltarParaInicio() { window.location.href = 'index.html'; }
+    function carregarImagem(event) {
+        const input = event.target;
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('prize-img-preview').src = e.target.result;
+                document.getElementById('prize-img-preview').style.display = 'block';
+                document.getElementById('prize-placeholder').style.display = 'none';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // --- VARIÁVEIS ---
+    const participantes = JSON.parse(localStorage.getItem('participantesSorteio')) || [];
+    
+    const finalSlots = document.getElementById('final-slots');
+    const collectionArea = document.getElementById('collection-area');
+    const statusText = document.getElementById('status-text');
+    const wheelOuter = document.getElementById('wheel-outer');
+    const wheelChar = document.getElementById('wheel-char');
+    const btnSpin = document.getElementById('btn-spin');
+    const msgAguarde = document.getElementById('msg-aguarde');
+    const totalSpan = document.getElementById('total-participants');
+    const lettersCountSpan = document.getElementById('letters-count');
+
+    let vencedorNome = "";
+    let pilhaSorteio = []; // Array de 20 itens (letras ou null)
+    let girosCount = 0;
+    let emProgresso = false;
+    let slotsDestinoReferencias = []; 
+
+    // --- SETUP ---
+    totalSpan.textContent = participantes.length;
+    if (participantes.length === 0) {
+        // alert("Cadastre participantes!");
+        // Para teste rápido, descomente:
+        // participantes.push("MARIA");
+    }
+
+    // --- INICIAR ---
+    function iniciarSorteio() {
+        if (emProgresso) return;
+        if (participantes.length === 0) { alert("Sem participantes!"); return; }
+
+        emProgresso = true;
+        btnSpin.disabled = true;
+
+        // 1. Sorteia o nome
+        const indice = Math.floor(Math.random() * participantes.length);
+        vencedorNome = participantes[indice].toUpperCase().replace(/\s/g, ''); 
+
+        // 2. Prepara a Pilha de Sorteio (20 itens: Nulls + Letras)
+        prepararLogica20Itens(vencedorNome);
+
+        // 3. Monta visual (Slots vazios)
+        montarSlotsVisuais(vencedorNome);
+        
+        // 4. Limpa área de coleta
+        collectionArea.innerHTML = ''; 
+        girosCount = 0;
+        lettersCountSpan.textContent = "0";
+        statusText.textContent = "Sorteando letras e espaços...";
+
+        // 5. Roda a Roleta
+        rodarRoleta();
+    }
+
+    // Lógica crucial: Cria um array de 20 posições misturadas
+    function prepararLogica20Itens(nome) {
+        pilhaSorteio = [];
+        const totalEspacos = 20;
+        const espacosEsquerda = Math.floor((totalEspacos - nome.length) / 2);
+
+        // Adiciona Nulls (Esquerda)
+        for(let i=0; i<espacosEsquerda; i++) pilhaSorteio.push(null);
+        // Adiciona Letras
+        for(let char of nome) pilhaSorteio.push(char);
+        // Adiciona Nulls (Direita)
+        const resto = totalEspacos - (espacosEsquerda + nome.length);
+        for(let i=0; i<resto; i++) pilhaSorteio.push(null);
+
+        // EMBARALHA TUDO! (Letras e Vazios misturados)
+        pilhaSorteio.sort(() => Math.random() - 0.5);
+    }
+
+    function montarSlotsVisuais(nome) {
+        finalSlots.innerHTML = '';
+        slotsDestinoReferencias = []; 
+
+        const totalEspacos = 20;
+        const espacosEsquerda = Math.floor((totalEspacos - nome.length) / 2);
+
+        for (let i = 0; i < totalEspacos; i++) {
+            const slot = document.createElement('div');
+            slot.classList.add('slot-final');
+            
+            // Define se é letra ou placeholder logicamente
+            if (i < espacosEsquerda || i >= (espacosEsquerda + nome.length)) {
+                slot.dataset.tipo = "vazio";
+            } else {
+                const letraReal = nome[i - espacosEsquerda];
+                slot.textContent = letraReal; 
+                slot.dataset.tipo = "letra";
+                slot.dataset.letra = letraReal;
+            }
+
+            // Salva referência
+            slotsDestinoReferencias.push({
+                elemento: slot,
+                tipo: slot.dataset.tipo,
+                letra: slot.dataset.letra || null
+            });
+            
+            finalSlots.appendChild(slot);
+        }
+    }
+
+    // --- ROLETA ---
+    function rodarRoleta() {
+        if (pilhaSorteio.length === 0) {
+            setTimeout(animarVooDasLetras, 1000);
+            return;
+        }
+
+        const itemDaVez = pilhaSorteio.pop(); // Pode ser letra ('A') ou null
+        let giros = 0;
+
+        const intervalo = setInterval(() => {
+            // Efeito visual aleatório
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ   "; // Inclui espaços no visual
+            wheelChar.textContent = chars[Math.floor(Math.random() * chars.length)];
+            wheelOuter.style.transform = `rotate(${Math.random() * 360}deg)`;
+            giros++;
+
+            if (giros > 6) { 
+                clearInterval(intervalo);
+                
+                // PARADA DA ROLETA
+                wheelOuter.style.transform = "rotate(0deg)";
+
+                if (itemDaVez === null) {
+                    // Caiu no VAZIO
+                    wheelChar.textContent = "Ø"; // Símbolo de vazio ou deixe em branco ""
+                    wheelChar.style.color = "#ccc";
+                    adicionarChip("void", null); // Adiciona chip transparente
+                } else {
+                    // Caiu em LETRA
+                    wheelChar.textContent = itemDaVez;
+                    wheelChar.style.color = "#333";
+                    adicionarChip("mystery", itemDaVez); // Adiciona chip branco (misterioso)
+                }
+
+                setTimeout(rodarRoleta, 300); // Próximo giro rápido
+            }
+        }, 50);
+    }
+
+    function adicionarChip(tipo, valorReal) {
+        const chip = document.createElement('div');
+        chip.classList.add('collected-chip');
+        
+        if (tipo === "void") {
+            chip.classList.add('void');
+            chip.dataset.tipo = "vazio";
+        } else {
+            chip.classList.add('mystery');
+            chip.dataset.tipo = "letra";
+            chip.dataset.valor = valorReal; // Guarda o valor secreto, mas CSS esconde
+            // chip.textContent = "?"; // Opcional: colocar uma interrogação
+        }
+        
+        collectionArea.appendChild(chip);
+        girosCount++;
+        lettersCountSpan.textContent = girosCount;
+    }
+
+    // --- ORGANIZAÇÃO (O VOO) ---
+    function animarVooDasLetras() {
+        statusText.textContent = "Revelando o mistério...";
+        
+        const chips = Array.from(document.querySelectorAll('.collected-chip'));
+        
+        // Vamos preencher slot por slot, da esquerda para a direita (0 a 19)
+        slotsDestinoReferencias.forEach((destino, index) => {
+            
+            // 1. Procura na pilha um chip que corresponda ao tipo do slot
+            let chipCerto;
+
+            if (destino.tipo === "vazio") {
+                // Se o slot é vazio, pega qualquer chip vazio
+                chipCerto = chips.find(c => c.dataset.tipo === "vazio" && !c.dataset.usado);
+            } else {
+                // Se o slot é letra, pega o chip misterioso que tem a letra certa escondida
+                chipCerto = chips.find(c => c.dataset.tipo === "letra" && c.dataset.valor === destino.letra && !c.dataset.usado);
+            }
+            
+            if (chipCerto) {
+                chipCerto.dataset.usado = "true";
+
+                const rectOrigem = chipCerto.getBoundingClientRect();
+                const rectDestino = destino.elemento.getBoundingClientRect();
+
+                // CLONE
+                const clone = document.createElement('div');
+                
+                // Se for letra, o clone é amarelo (mas ainda sem texto se quiser suspense no voo)
+                // Se for vazio, é transparente
+                if (destino.tipo === "letra") {
+                    clone.classList.add('letra-clone-voando');
+                    clone.textContent = ""; // Ainda escondido enquanto voa!
+                } else {
+                    clone.classList.add('vazio-clone-voando');
+                }
+
+                clone.style.left = rectOrigem.left + 'px';
+                clone.style.top = rectOrigem.top + 'px';
+                document.body.appendChild(clone);
+
+                chipCerto.style.opacity = '0';
+                clone.offsetHeight; // Reflow
+
+                // Mover
+                setTimeout(() => {
+                    clone.style.left = rectDestino.left + 'px';
+                    clone.style.top = rectDestino.top + 'px';
+                    clone.style.width = rectDestino.width + 'px';
+                    clone.style.height = rectDestino.height + 'px';
+                }, index * 150); // Velocidade do efeito cascata
+
+                // Chegada
+                setTimeout(() => {
+                    clone.remove();
+                    
+                    if (destino.tipo === "letra") {
+                        // AQUI É A REVELAÇÃO FINAL!
+                        destino.elemento.classList.add('filled'); 
+                    } else {
+                        // Vazio só fica lá, invisível
+                    }
+
+                    if (index === 19) { // Último slot
+                        finalizarComFesta();
+                    }
+                }, 1500 + (index * 150));
+            }
+        });
+    }
+
+    function finalizarComFesta() {
+        statusText.textContent = "VENCEDOR(A): " + vencedorNome;
+        statusText.style.color = "#f2d74e";
+        statusText.style.fontWeight = "bold";
+        
+        criarConfetes();
+        setTimeout(criarConfetes, 1500);
+    }
+
+    function reiniciar() {
+        if(confirm("Reiniciar sorteio?")) {
+            emProgresso = false;
+            btnSpin.disabled = false;
+            finalSlots.innerHTML = '';
+            collectionArea.innerHTML = '';
+            collectionArea.appendChild(msgAguarde);
+            wheelChar.textContent = "?";
+            wheelChar.style.color = "#333";
+            statusText.textContent = "Clique em iniciar";
+            statusText.style.color = "rgba(255,255,255,0.6)";
+            girosCount = 0;
+            lettersCountSpan.textContent = "0";
+            document.querySelectorAll('.confetti').forEach(c => c.remove());
+        }
+    }
+
+    function criarConfetes() {
+        const cores = ['#f2d74e', '#d946ef', '#00d68f', '#ffffff'];
+        for (let i = 0; i < 100; i++) {
+            const c = document.createElement('div');
+            c.classList.add('confetti');
+            c.style.position = 'fixed';
+            c.style.width = '10px'; c.style.height = '10px';
+            c.style.left = Math.random()*100+'vw'; c.style.top = '-10px';
+            c.style.zIndex = '99999';
+            c.style.background = cores[Math.floor(Math.random()*cores.length)];
+            c.style.animation = `fall ${Math.random()*3+2}s linear forwards`;
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+    }
+    
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }`;
+    document.head.appendChild(style);
+
+    </script>
+</body>
+</html>

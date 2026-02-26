@@ -1,0 +1,400 @@
+/* --- CSS BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image:url(images/fundo.jpg) ;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+    padding: 20px;
+}
+
+/* CABEÇALHO */
+.top-header {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 40px;
+    position: relative;
+}
+
+.btn-back-top {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.btn-back-top:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.page-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 600;
+    pointer-events: none;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* GRID */
+.container-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* CARDS */
+.card {
+    background: hsla(41, 100%, 86%, 0.671);
+    border: 1px solid #D6E4FF;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+/* ÁREA PRÊMIO */
+.prize-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: rgb(5, 5, 5);
+}
+
+.card-header i {
+    color: #f2d74e;
+}
+
+.prize-image-container {
+    flex: 1;
+    background: #eef1f6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 300px;
+    cursor: pointer; /* Mãozinha de clique */
+            position: relative;
+            transition: border 0.3s;
+            border: 2px dashed #ccc;
+}
+
+.prize-image-container:hover {
+            border-color: #2a9d8f;
+            background: #e0e6ed;
+        }
+
+        .prize-placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            gap: 10px;
+        }
+
+         .prize-placeholder-content i { font-size: 3rem; color: #aaa; }
+        .prize-placeholder-content span { font-size: 0.9rem; font-weight: 500; }
+
+        /* A imagem carregada */
+        #prize-img-preview {
+            width: 100%;
+            object-fit: cover;
+            display: none; /* Escondida até carregar */
+        }
+
+.prize-placeholder {
+    font-size: 5rem;
+    color: #ccc;
+}
+
+/* ÁREA DO JOGO */
+.game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* PAINEL DE NOMES */
+.name-panel {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 15px;
+    position: relative;
+}
+
+/* Área Final (Onde o nome correto vai aparecer) */
+.final-slots-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 60px;
+    margin-top: 10px;
+}
+
+.slot-final {
+    width: 45px;
+    height: 55px;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f2d74e;
+    text-shadow: 0 0 10px rgba(242, 215, 78, 0.5);
+    opacity: 0.3;
+    transition: all 0.5s;
+}
+
+.slot-final.active {
+    opacity: 1;
+    border-bottom-color: #f2d74e;
+    transform: scale(1.1);
+}
+
+.slot-final.space {
+    border-bottom: none;
+    width: 20px;
+}
+
+/* Área de Coleta */
+.collection-area {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.collected-chip {
+    width: 40px;
+    height: 40px;
+    background: #2a9d8f;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    animation: chipIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes chipIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.status-text {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: auto;
+}
+
+/* ROLETA */
+.roulette-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    position: relative;
+}
+
+.roulette-arrow {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 20px solid #f2d74e;
+    position: absolute;
+    top: 55px;
+    z-index: 10;
+}
+
+.roulette-wheel {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d946ef, #8b5cf6);
+    padding: 10px;
+    box-shadow: 0 0 20px rgba(217, 70, 239, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: transform 0.1s linear;
+}
+
+.roulette-inner {
+    background: white;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    font-size: 5rem;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Adicionei margem bottom */
+
+/* NOVO CSS PARA O RODAPÉ */
+.footer-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.btn-spin {
+    background-color: #00d68f;
+    color: #003d33;
+    border: none;
+    font-weight: 700;
+}
+
+.btn-spin:hover {
+    background-color: #00f0a0;
+}
+
+.btn-spin:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.btn-reset:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- CORREÇÃO DOS CONFETES --- */
+.confetti {
+    position: fixed; /* Fixado na tela (não rola com a página) */
+    top: -20px;      /* Começa logo acima da borda superior */
+    width: 10px;
+    height: 10px;
+    background-color: #f2d74e;
+    
+    /* Garante que fique na frente de TUDO (Header, Cards, Imagens) */
+    z-index: 9999; 
+    
+    /* Permite clicar nos botões mesmo se tiver confete na frente */
+    pointer-events: none; 
+    
+    animation: confettiDrop 4s ease-in-out infinite;
+}
+
+@keyframes confettiDrop {
+    0% {
+        /* Começa na posição original (top: -20px) */
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        /* Vai até o final da tela (110% da altura) */
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0; /* Desaparece suavemente no fim */
+    }
+}
+
+@media (max-width: 768px) {
+    .container-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-title {
+        position: static;
+    }
+
+    .btn-back-top {
+        align-self: flex-start;
+    }
+}
